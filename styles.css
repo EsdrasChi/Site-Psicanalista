@@ -1,0 +1,280 @@
+/* --- Reset e Configurações Globais --- */
+html {
+    box-sizing: border-box;
+    font-size: 16px;
+    scroll-behavior: smooth;
+}
+
+*, *:before, *:after {
+    box-sizing: inherit;
+}
+
+body, h1, h2, p {
+    margin: 0;
+    padding: 0;
+}
+
+/* --- Estilos Principais --- */
+body {
+    font-family: 'Open Sans', sans-serif;
+    background-color: #0D1B2A; /* Azul super escuro */
+    color: #E0E1DD; /* Azul quase branco */
+    line-height: 1.6;
+    position: relative;
+    z-index: 1;
+}
+
+/* Overlay Esfumaçado */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(61, 90, 128, 0.1); /* Azul semi-transparente */
+    z-index: -1;
+}
+
+.container {
+    width: 90%;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 1rem 0;
+}
+
+/* --- Cabeçalho e Navegação --- */
+header {
+    padding: 0; /* Remove header padding, container will manage vertical space */
+    position: sticky;
+    top: 0;
+    background-color: rgba(13, 27, 42, 0.85); /* Fundo do header com base na cor do body */
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+}
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 3cm 0; /* Specific vertical padding for header container */
+    transition: padding 0.4s ease; /* Add transition for padding */
+}
+
+header .logo {
+    color: #FFFFFF;
+    text-decoration: none;
+}
+
+header .logo img {
+    max-height: 300px; /* Tripled logo size as requested */
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2)); /* Add a subtle shadow */
+    transition: max-height 0.4s ease, filter 0.3s ease; /* Add transition for max-height */
+}
+
+header .logo img:hover {
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3)); /* Enhance shadow on hover */
+}
+
+header nav {
+    display: flex;
+    align-items: center; /* Vertically center nav items */
+    gap: 2.5rem; /* Increased gap for more breathing room */
+}
+
+header nav a {
+    font-family: 'Open Sans', sans-serif;
+    font-weight: 300;
+    font-size: 1rem;
+    color: #778DA9; /* Cinza azulado */
+    text-decoration: none;
+    transition: color 0.3s ease, background-color 0.3s ease; /* Added background-color to transition */
+    padding: 0.5rem 1rem; /* Added horizontal padding for box effect */
+    border-radius: 5px; /* Added border-radius for softer edges */
+}
+
+header nav a:hover {
+    color: #FFFFFF;
+    background-color: #415A77; /* Accent blue for hover background */
+}
+
+/* Style for the new CTA button in the header */
+header nav .cta-button-header {
+    background-color: #415A77; /* Accent blue */
+    color: #FFFFFF !important; /* Force white color to override default nav link color */
+    font-weight: 400;
+}
+
+header nav .cta-button-header:hover {
+    background-color: #527196; /* Lighter blue on hover */
+    color: #FFFFFF !important;
+    transform: translateY(-1px); /* Subtle lift effect */
+}
+
+
+/* --- Seção Hero --- */
+.hero {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 6rem 2rem;
+    text-align: center;
+}
+
+.main-phrase {
+    font-family: 'Open Sans', sans-serif;
+    font-weight: 400;
+    font-size: 1.75rem;
+    color: #E0E1DD;
+    max-width: 25ch;
+    margin-bottom: 1.5rem;
+}
+
+.separator {
+    width: 60px;
+    height: 1px;
+    background-color: #415A77; /* Novo accent blue */
+    margin-bottom: 2rem;
+}
+
+.call-to-action {
+    display: inline-block;
+    font-family: 'Open Sans', sans-serif;
+    font-weight: 400;
+    font-size: 1.1rem;
+    color: #FFFFFF;
+    background-color: #415A77; /* Novo accent blue */
+    padding: 0.8rem 1.8rem;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.call-to-action:hover {
+    background-color: #527196; /* Azul um pouco mais claro */
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+    color: #FFFFFF;
+}
+
+/* --- Seções de Conteúdo --- */
+section {
+    padding: 4rem 0;
+}
+
+section h2 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+    font-size: 2.5rem;
+    color: #FFFFFF;
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+#bio {
+    background-color: #1B263B; /* Azul escuro para seção */
+}
+
+.bio-content {
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+}
+
+.profile-pic {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #415A77; /* Novo accent blue */
+    flex-shrink: 0;
+}
+
+.bio-text h2 {
+    text-align: left;
+    font-size: 2rem;
+}
+.bio-text p {
+    max-width: 60ch;
+    text-align: justify;
+}
+
+#metodos {
+    padding-top: 4rem;
+}
+#metodos .container {
+    max-width: 700px;
+    text-align: center;
+}
+#metodos p {
+    text-align: justify;
+}
+
+/* --- Rodapé --- */
+footer {
+    padding: 2rem 0;
+    text-align: center;
+    background-color: #1B263B; /* Azul escuro para seção */
+    font-size: 0.9rem;
+    color: #778DA9; /* Cinza azulado */
+}
+
+footer .container {
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+.social-links {
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+}
+
+.social-links a {
+    color: #778DA9; /* Cinza azulado */
+    font-size: 1.5rem;
+    margin: 0 0.5rem;
+    transition: color 0.3s ease;
+}
+
+.social-links a:hover {
+    color: #415A77; /* Novo accent blue */
+}
+
+.social-links svg {
+    width: 24px;
+    height: 24px;
+    vertical-align: middle;
+}
+
+/* --- Responsividade --- */
+@media (max-width: 768px) {
+    header .container {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .bio-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .profile-pic {
+        width: 150px;
+        height: 150px;
+    }
+    
+    .bio-text h2 {
+        text-align: center;
+    }
+}
+
+/* --- Header Scroll Effect --- */
+header.header-scrolled .container {
+    padding: 0.5rem 0;
+}
+
+header.header-scrolled .logo img {
+    max-height: 80px; /* Smaller logo on scroll */
+}
+
